@@ -1,0 +1,35 @@
+name: check
+
+# Engine checks only. In play, ./gm pushes game data to GitHub about once a turn;
+# running this on every one of those pushes burned a month of Actions minutes in a week.
+# Game data is validated locally by ./gm, so pushes that touch only game/ skip this.
+on:
+  push:
+    paths:
+      - "engine/**"
+      - "gm"
+      - ".github/**"
+  pull_request:
+    paths:
+      - "engine/**"
+      - "gm"
+      - ".github/**"
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate game data
+        run: python3 engine/tools/gm.py validate
+      - name: Engine tests
+        run: python3 -m unittest discover -s engine/tests -v
