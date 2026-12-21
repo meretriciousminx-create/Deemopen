@@ -1,5 +1,9 @@
 # Engine changelog
 
+## 0.13.1 — 2026-12-21
+
+ChatGPT play now loads the player and story guides, checks knowledge against facts, supports portable checkpoints and provides a Python dice fallback. Native game files and rules are unchanged.
+
 ## 0.13.0 — 2026-12-18
 
 **Encounters sized to the stakes (her request, trialled first in one game).** The rulebook gains "Encounters: sized to the stakes", after "Resistance comes before the win", plus a line in the quick reference.

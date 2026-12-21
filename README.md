@@ -2,7 +2,15 @@
 
 A blank, reusable home for Deem Pure tabletop games played with Claude. The engine is generic; each game keeps its own world in its own repo.
 
-## How it works
+## Play in ChatGPT
+
+For a standalone game, attach [Deem-Pure.md](Deem-Pure.md) in ChatGPT and say “Run this playbook. New game.” This versioned snapshot includes the player profile and full rules. Refresh it when those sources change.
+
+In a GitHub-connected chat, say “Read CHATGPT_PROJECT_INSTRUCTIONS.md and engine/procedures/chatgpt.md in meretriciousminx-create/Deemopen and run a new Deem Pure game here.” For repeat play, copy the [project instructions](CHATGPT_PROJECT_INSTRUCTIONS.md) into your project. Use a chat with Python and file tools for dice and portable saves.
+
+Say **checkpoint** during play or **save** at the end. Keep the returned campaign file and attach it next time with **resume**. It contains GM spoilers. The public template stays blank. Regenerating a reply cannot undo a saved file. Say **redo that** instead. See the [ChatGPT procedure](engine/procedures/chatgpt.md).
+
+## How it works in Claude
 
 - **One repo per game**, made from this template. Claude clones it at the start of every chat and saves back to it with git.
 - **Cards hold what's true now** (people, places, secrets, threads). **History holds what happened**: a chronicle for every session plus the full transcript, append-only.
